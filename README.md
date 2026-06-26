@@ -2,17 +2,6 @@
 
 A deep-research agent that **decides for itself when to compress its own context**.
 
-Long-horizon search agents pile up a huge history — search results, fetched
-documents, reasoning — that must eventually be compressed into a summary. The
-question is *when*: compressing mid-thought or while stuck discards information
-the agent still needs; compressing at a clean stopping point is nearly free.
-SelfCompact lets the model judge that from its own trajectory with a
-first-principles rubric, and compresses only when it is safe.
-
-> This repo is about the **compaction policy**, not headline accuracy. The three
-> policies share one ReAct loop and one compression step, and differ *only* in
-> when the history is compressed.
-
 ## Policies (`--policy`)
 
 | value         | compresses when…                                              |
