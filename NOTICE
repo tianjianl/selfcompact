@@ -1,0 +1,22 @@
+SelfCompact
+===========
+
+This project builds on AggAgent (https://github.com/princeton-pli/AggAgent) by
+Yoonsang Lee, Howard Yen, Xi Ye, and Danqi Chen (Princeton Language and
+Intelligence). The ReAct agent scaffold, web and corpus tools, dense/BM25
+retrievers, the search/visit server, and the benchmark evaluators are adapted
+from that codebase.
+
+The contribution of this repository is the context-compaction policy:
+
+  * the first-principles self-check rubric the agent answers about its own
+    trajectory to decide when compression is safe (prompts.py, agent.py), and
+  * the unified ReAct agent that exposes three compaction policies — none
+    (baseline), fixed cadence, and selfcompact — over the same loop and the
+    same self-summarization mechanism.
+
+Benchmarks:
+  * BrowseComp — OpenAI (https://github.com/openai/simple-evals)
+  * DeepSearchQA — Google (https://huggingface.co/datasets/google/deepsearchqa)
+  * BrowseComp-Plus corpus + indexes — Tevatron
+    (https://huggingface.co/Tevatron)

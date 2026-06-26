@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env
+
+# Run outputs
+output/
+
+# Large downloaded corpus + dense index (fetched via scripts/download_data.py --corpus)
+data/browsecomp-plus/
