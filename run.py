@@ -11,7 +11,7 @@ python run.py --model GLM-4.7-Flash --dataset browsecomp --policy fixed \
 
 # SelfCompact (first-principles rubric) on BrowseComp-Plus
 python run.py --model GLM-4.7-Flash --dataset browsecomp-plus-clean --policy selfcompact \
-    --selfcheck_min_tokens 40000 --selfcheck_cap 3
+    --selfcheck_min_tokens 40000
 
 The model is served OpenAI-compatibly (e.g. local vLLM at --api_base). Each
 rollout writes one run_*.json (prediction + auto_judge + debug_data) into
@@ -69,7 +69,8 @@ def parse_args():
     # policy=selfcompact
     p.add_argument("--selfcheck_min_round", type=int, default=3, help="Only probe the rubric after this iteration.")
     p.add_argument("--selfcheck_min_tokens", type=int, default=40000, help="Only probe once context reaches this many tokens.")
-    p.add_argument("--selfcheck_cap", type=int, default=1, help="Max compressions per trajectory.")
+    p.add_argument("--selfcheck_cap", type=int, default=1000,
+                   help="Max compressions per trajectory (effectively unbounded).")
     p.add_argument("--selfcheck_period", type=int, default=2, help="Minimum iterations between rubric probes.")
     return p.parse_args()
 

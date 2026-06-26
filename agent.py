@@ -102,7 +102,7 @@ class ReactAgent:
         # selfcompact gates.
         self.selfcheck_min_round = kwargs.get("selfcheck_min_round", 3)
         self.selfcheck_min_tokens = kwargs.get("selfcheck_min_tokens", 40000)
-        self.selfcheck_cap = kwargs.get("selfcheck_cap", 1)
+        self.selfcheck_cap = kwargs.get("selfcheck_cap", 1000)  # effectively unbounded; min_tokens/period bound frequency
         self.selfcheck_period = kwargs.get("selfcheck_period", 2)
 
         # --- tools per task ---

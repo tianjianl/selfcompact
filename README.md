@@ -102,7 +102,7 @@ export SEARCH_DEVICE=cuda                # embedding model runs in the agent pro
 ```bash
 python run.py --model GLM-4.7-Flash --dataset deepsearchqa          --policy none
 python run.py --model GLM-4.7-Flash --dataset browsecomp            --policy fixed --summarize_every_n_calls 6
-python run.py --model GLM-4.7-Flash --dataset browsecomp-plus-clean --policy selfcompact --selfcheck_min_tokens 40000 --selfcheck_cap 3
+python run.py --model GLM-4.7-Flash --dataset browsecomp-plus-clean --policy selfcompact --selfcheck_min_tokens 40000
 ```
 
 Each `(question, rollout)` writes one `run_*.json` (prediction + `auto_judge` +
@@ -131,6 +131,22 @@ evaluation/    LLM-as-judge scorers (browsecomp, deepsearchqa)
 tools/         web search/visit (+ serve_search.py server), corpus search/get_document
 searchers/     FAISS / BM25 retrievers for the corpus
 scripts/       download_data.py, score.py
+```
+
+## Citation
+
+If you use this code or method, please cite:
+
+```bibtex
+@misc{li2026selfcompactinglanguagemodelagents,
+      title={Self-Compacting Language Model Agents},
+      author={Tianjian Li and Jingyu Zhang and William Jurayj and Xi Wang and Chuanyang Jin and Mehrdad Farajtabar and Eric Nalisnick and Daniel Khashabi},
+      year={2026},
+      eprint={2606.23525},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2606.23525},
+}
 ```
 
 ## Attribution
